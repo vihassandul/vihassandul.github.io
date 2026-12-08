@@ -1,0 +1,416 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Art Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: slim sticky header, two-column hero (name + featured piece), filterable masonry gallery, about, contact.
+   Gallery wall palette: cool neutral ground tinted toward an ultramarine accent so the artworks supply all the colour. */
+:root {
+  --bg: #E8E9EE;
+  --surface: #F5F5F8;
+  --ink: #14161F;
+  --muted: #585D70;
+  --line: #C9CCD7;
+  --accent: #2F3FB5;
+  --on-accent: #FFFFFF;
+  --font-display: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1117; --surface: #171A23; --ink: #ECEDF2; --muted: #9AA0B2;
+    --line: #2A2F3D; --accent: #8E9BFF; --on-accent: #0F1117; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1117; --surface: #171A23; --ink: #ECEDF2; --muted: #9AA0B2;
+  --line: #2A2F3D; --accent: #8E9BFF; --on-accent: #0F1117; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-block: 0 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 40; background: var(--bg);
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 1240px; margin: 0 auto; }
+h1, h2 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.05; letter-spacing: -0.02em; }
+.label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+/* header */
+.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; flex-wrap: wrap; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; text-decoration: none; letter-spacing: -0.01em; }
+.nav { display: flex; gap: 22px; }
+.nav a { text-decoration: none; font-size: 0.9375rem; font-weight: 500; color: var(--muted); padding-block: 6px; }
+.nav a:hover { color: var(--ink); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 56px; align-items: center; padding-block: 56px 72px; }
+.hero h1 { font-size: clamp(2.8rem, 8vw, 6rem); font-weight: 700; margin-block: 14px 22px; }
+.lead { font-size: 1.1875rem; max-width: 34ch; color: var(--muted); margin: 0 0 30px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px;
+  font: 600 0.9375rem var(--font-body); text-decoration: none; cursor: pointer;
+  border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn:hover { filter: brightness(1.08); }
+.feature { margin: 0; justify-self: end; width: 100%; max-width: 440px; }
+.feature button { display: block; width: 100%; padding: 0; border: 0; background: var(--surface); cursor: zoom-in; outline: 1px solid var(--line); }
+.feature img { display: block; width: 100%; height: auto; }
+.feature figcaption { display: flex; justify-content: space-between; gap: 12px; padding-top: 10px; font-size: 0.875rem; }
+
+/* gallery */
+.section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; padding-bottom: 24px; border-top: 1px solid var(--ink); padding-top: 22px; }
+.section-head h2 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  min-height: 40px; padding: 0 16px; border: 1px solid var(--line); background: transparent; color: var(--ink);
+  font: 500 0.875rem var(--font-body); cursor: pointer; border-radius: 999px;
+}
+.chip:hover { border-color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.grid { column-width: 280px; column-count: 3; column-gap: 20px; }
+.piece { break-inside: avoid; margin: 0 0 24px; }
+.piece button { display: block; width: 100%; padding: 0; border: 0; background: var(--surface); cursor: zoom-in; outline: 1px solid var(--line); overflow: hidden; }
+.piece img { display: block; width: 100%; height: auto; transition: transform 0.4s ease; }
+.piece button:hover img { transform: scale(1.025); }
+.piece figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 9px; font-size: 0.9375rem; }
+.piece .t { font-weight: 600; }
+.piece .c { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* about + contact */
+.about { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 56px; padding-block: 64px 8px; }
+.about h2 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); }
+.about p { margin: 0 0 18px; max-width: 58ch; font-size: 1.0625rem; }
+.disciplines { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 24px 0 0; padding: 0; list-style: none; }
+.disciplines li { font-weight: 600; font-size: 0.9375rem; padding-bottom: 4px; border-bottom: 2px solid var(--accent); }
+.contact { margin-top: 64px; padding: 40px; background: var(--ink); color: var(--bg); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center; }
+.contact h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); margin-bottom: 10px; }
+.contact p { margin: 0; max-width: 46ch; opacity: 0.8; }
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.mail code { font: 500 1rem var(--font-body); padding: 12px 14px; border: 1px solid currentColor; user-select: all; overflow-wrap: anywhere; }
+.mail .btn { border-color: var(--bg); color: var(--bg); }
+.mail .btn:hover { background: var(--bg); color: var(--ink); filter: none; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 32px; font-size: 0.875rem; color: var(--muted); }
+
+/* lightbox */
+.lb {
+  position: fixed; inset: 0; z-index: 100; background: rgba(8, 9, 13, 0.95); color: #ECEDF2;
+  display: flex; flex-direction: column; gap: 12px;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+.lb-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.lb-stage img { max-width: 100%; max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); object-fit: contain; display: block; }
+.lb-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lb-cap { text-align: center; min-width: 0; }
+.lb-cap strong { display: block; font-family: var(--font-display); font-size: 1.15rem; }
+.lb-cap span { font-size: 0.8125rem; color: #A9AEBF; }
+.icon-btn {
+  width: 48px; height: 48px; display: grid; place-items: center; flex: none; cursor: pointer;
+  background: rgba(255, 255, 255, 0.1); color: #ECEDF2; border: 0; border-radius: 50%;
+}
+.icon-btn:hover { background: rgba(255, 255, 255, 0.2); }
+.icon-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lb-close { align-self: flex-end; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 36px 48px; }
+  .feature { justify-self: start; max-width: 420px; }
+  .about { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 48px; }
+  .contact { grid-template-columns: minmax(0, 1fr); padding: 28px 22px; }
+  .grid { column-count: 2; column-gap: 14px; }
+}
+@media (max-width: 520px) {
+  .grid { column-count: 1; }
+  .nav { gap: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .piece img { transition: none; }
+  .piece button:hover img { transform: none; }
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Your Name</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <div>
+      <div class="label">Digital art portfolio</div>
+      <h1>Your Name</h1>
+      <p class="lead">Digital illustration: characters, portraits and imagined places.</p>
+      <div class="actions">
+        <a class="btn primary" href="#work">View the work</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <figure class="feature">
+      <button type="button" data-open="oni" aria-label="View Horned Portrait full size">
+        <img src="img/oni-thumb.webp" width="678" height="900" alt="Portrait of a young woman with a black bob, curved golden horns and ink patterns across her cheeks and chest, against a yellow gradient.">
+      </button>
+      <figcaption><span><strong>Horned Portrait</strong></span><span class="label">Portrait</span></figcaption>
+    </figure>
+  </section>
+
+  <section id="work" aria-labelledby="work-h">
+    <div class="section-head">
+      <div>
+        <div class="label"><span id="shown">7</span> of 7 pieces</div>
+        <h2 id="work-h">Selected work</h2>
+      </div>
+      <div class="filters" role="group" aria-label="Filter by category">
+        <button type="button" class="chip" data-cat="All" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-cat="Characters" aria-pressed="false">Characters</button>
+        <button type="button" class="chip" data-cat="Portraits" aria-pressed="false">Portraits</button>
+        <button type="button" class="chip" data-cat="Environments" aria-pressed="false">Environments</button>
+        <button type="button" class="chip" data-cat="Concept" aria-pressed="false">Concept</button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid">
+      <figure class="piece" data-id="oni" data-cat="Portraits">
+        <button type="button" data-full="img/oni-full.webp" data-title="Horned Portrait" aria-label="View Horned Portrait full size">
+          <img src="img/oni-thumb.webp" width="678" height="900" alt="Portrait of a young woman with a black bob, curved golden horns and ink patterns across her cheeks and chest, against a yellow gradient.">
+        </button>
+        <figcaption><span class="t">Horned Portrait</span><span class="c">Portrait</span></figcaption>
+      </figure>
+
+      <figure class="piece" data-id="run" data-cat="Characters">
+        <button type="button" data-full="img/run-full.webp" data-title="Morning Run" aria-label="View Morning Run full size">
+          <img src="img/run-thumb.webp" width="636" height="900" alt="A blonde woman in a navy sports top and shorts raising one finger as a purple butterfly lands on it, standing on a tree-lined road.">
+        </button>
+        <figcaption><span class="t">Morning Run</span><span class="c">Character</span></figcaption>
+      </figure>
+
+      <figure class="piece" data-id="castle" data-cat="Environments">
+        <button type="button" data-full="img/castle-full.webp" data-title="Castle on the Cliff" aria-label="View Castle on the Cliff full size">
+          <img src="img/castle-thumb.webp" width="900" height="636" alt="A large stone castle with blue pointed roofs on a rocky cliff above a lake, with pine forest in the foreground and mountains behind.">
+        </button>
+        <figcaption><span class="t">Castle on the Cliff</span><span class="c">Environment</span></figcaption>
+      </figure>
+
+      <figure class="piece" data-id="focus" data-cat="Characters">
+        <button type="button" data-full="img/focus-full.webp" data-title="Focus" aria-label="View Focus full size">
+          <img src="img/focus-thumb.webp" width="636" height="900" alt="Low-angle view of a woman with a brown bun in a green tank top and black shorts, looking straight at the viewer against a grey background.">
+        </button>
+        <figcaption><span class="t">Focus</span><span class="c">Character</span></figcaption>
+      </figure>
+
+      <figure class="piece" data-id="sketch" data-cat="Portraits">
+        <button type="button" data-full="img/sketch-full.webp" data-title="Grayscale Study" aria-label="View Grayscale Study full size">
+          <img src="img/sketch-thumb.webp" width="637" height="900" alt="Grayscale portrait of a young woman with loose pigtails, freckles and a black choker, glaring at the viewer.">
+        </button>
+        <figcaption><span class="t">Grayscale Study</span><span class="c">Portrait</span></figcaption>
+      </figure>
+
+      <figure class="piece" data-id="ascent" data-cat="Concept">
+        <button type="button" data-full="img/ascent-full.webp" data-title="Ascension" aria-label="View Ascension full size">
+          <img src="img/ascent-thumb.webp" width="636" height="900" alt="Black and white scene of a glowing figure raising an arm in a beam of light above a winged, broad-shouldered silhouette seen from behind.">
+        </button>
+        <figcaption><span class="t">Ascension</span><span class="c">Concept</span></figcaption>
+      </figure>
+
+      <figure class="piece" data-id="pose" data-cat="Characters">
+        <button type="button" data-full="img/pose-full.webp" data-title="Peace Sign" aria-label="View Peace Sign full size">
+          <img src="img/pose-thumb.webp" width="636" height="900" alt="A woman with a dark ponytail kneeling in a red crop top and pleated skirt, raising a hand in a peace sign, on a grey background.">
+        </button>
+        <figcaption><span class="t">Peace Sign</span><span class="c">Character</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-h">
+    <div>
+      <div class="label">About</div>
+      <h2 id="about-h">The artist</h2>
+    </div>
+    <div>
+      <p>I'm a digital artist working across characters, portraits and environments. This page collects a selection of my work, from clean colour illustrations to grayscale studies and moody concept pieces.</p>
+      <ul class="disciplines" aria-label="What I draw">
+        <li>Characters</li>
+        <li>Portraits</li>
+        <li>Environments</li>
+        <li>Concept art</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div>
+      <h2 id="contact-h">Let's work together</h2>
+      <p>Questions about a piece, or an idea you'd like to talk through? Send me a message.</p>
+    </div>
+    <div class="mail">
+      <code id="email">vihassandul@gmail.com</code>
+      <button type="button" class="btn" id="copy">Copy</button>
+      <span class="label" id="copied" role="status" aria-live="polite" style="color: inherit; opacity: .8"></span>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>© Your Name. All artwork is my own; please ask before reusing it.</span>
+    <a href="#top">Back to top</a>
+  </footer>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Artwork viewer" hidden>
+  <button type="button" class="icon-btn lb-close" id="lb-close" aria-label="Close viewer">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <div class="lb-stage"><img id="lb-img" alt=""></div>
+  <div class="lb-bar">
+    <button type="button" class="icon-btn" id="lb-prev" aria-label="Previous artwork">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <div class="lb-cap"><strong id="lb-title"></strong><span id="lb-meta"></span></div>
+    <button type="button" class="icon-btn" id="lb-next" aria-label="Next artwork">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var pieces = Array.prototype.slice.call(document.querySelectorAll('.piece'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var shown = document.getElementById('shown');
+  var lb = document.getElementById('lb');
+  var lbImg = document.getElementById('lb-img');
+  var lbTitle = document.getElementById('lb-title');
+  var lbMeta = document.getElementById('lb-meta');
+  var closeBtn = document.getElementById('lb-close');
+  var prevBtn = document.getElementById('lb-prev');
+  var nextBtn = document.getElementById('lb-next');
+  var current = 0;
+  var opener = null;
+
+  function visible() { return pieces.filter(function (p) { return !p.hidden; }); }
+
+  function setFilter(cat) {
+    pieces.forEach(function (p) { p.hidden = cat !== 'All' && p.dataset.cat !== cat; });
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.cat === cat)); });
+    shown.textContent = visible().length;
+  }
+
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () { setFilter(c.dataset.cat); });
+  });
+
+  function show(i) {
+    var list = visible();
+    if (!list.length) return;
+    current = (i + list.length) % list.length;
+    var p = list[current];
+    var b = p.querySelector('button');
+    lbImg.src = b.dataset.full;
+    lbImg.alt = p.querySelector('img').alt;
+    lbTitle.textContent = b.dataset.title;
+    lbMeta.textContent = p.querySelector('.c').textContent + ' · ' + (current + 1) + ' of ' + list.length;
+    var n = list[(current + 1) % list.length].querySelector('button').dataset.full;
+    var pr = new Image(); pr.src = n;
+  }
+
+  function open(i, trigger) {
+    opener = trigger || null;
+    show(i);
+    lb.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+
+  function close() {
+    lb.hidden = true;
+    lbImg.removeAttribute('src');
+    document.documentElement.style.overflow = '';
+    if (opener) opener.focus();
+  }
+
+  pieces.forEach(function (p) {
+    p.querySelector('button').addEventListener('click', function (e) {
+      open(visible().indexOf(p), e.currentTarget);
+    });
+  });
+
+  document.querySelectorAll('[data-open]').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      setFilter('All');
+      var target = pieces.filter(function (p) { return p.dataset.id === b.dataset.open; })[0];
+      open(visible().indexOf(target), e.currentTarget);
+    });
+  });
+
+  closeBtn.addEventListener('click', close);
+  prevBtn.addEventListener('click', function () { show(current - 1); });
+  nextBtn.addEventListener('click', function () { show(current + 1); });
+  lb.addEventListener('click', function (e) {
+    if (e.target === lb || e.target.classList.contains('lb-stage')) close();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(current - 1);
+    else if (e.key === 'ArrowRight') show(current + 1);
+    else if (e.key === 'Tab') {
+      var f = [closeBtn, prevBtn, nextBtn];
+      var i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    sx = null;
+    if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  var copyBtn = document.getElementById('copy');
+  var email = document.getElementById('email');
+  var note = document.getElementById('copied');
+  function selectEmail() {
+    var r = document.createRange(); r.selectNodeContents(email);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+  copyBtn.addEventListener('click', function () {
+    var done = function () { note.textContent = 'Copied'; setTimeout(function () { note.textContent = ''; }, 2000); };
+    try {
+      navigator.clipboard.writeText(email.textContent).then(done, function () { selectEmail(); note.textContent = 'Press Ctrl+C to copy'; });
+    } catch (err) { selectEmail(); note.textContent = 'Press Ctrl+C to copy'; }
+  });
+})();
+</script>
+
+</body></html>
